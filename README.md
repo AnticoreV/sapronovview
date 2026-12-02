@@ -271,7 +271,7 @@ client from the track record) and a `detail` sentence. Rules:
   URL are listed under "Code on GitHub" as compact rows (no case-study page).
 - **Removed pages:** Apexline was taken off the site (2026-10-23). `/projects/apexline` and the
   older `/projects/apex-line-market-research` forward to `/projects` (Astro `redirects` in
-  `astro.config.mjs` + a 301 in `public/_redirects` for Cloudflare Pages).
+  `astro.config.mjs` + a 301 in `public/_redirects` for Cloudflare).
 - **Homepage:** hero → What I do → Tech stack → Experience → Shipped work → (My own
   product) → About me → (Writing) → contact panel. My own product shows only when
   `siteConfig.homeSections.ownProduct` is `true`; it is `false` by default. Copy lives in `src/data/home.ts`
@@ -545,20 +545,23 @@ front end, back end, infrastructure) from `src/components/ui/LogoMark.astro`.
 ## Deployment
 
 Domain: **https://ivansapronov.com** (set as `site` in `astro.config.mjs` and in
-`public/robots.txt`). Hosting: **Cloudflare Pages**:
+`public/robots.txt`). Hosting: **Cloudflare Workers with static assets** (`wrangler.jsonc`, Worker
+`sapronovview`, Workers Builds connected to this repository; set up by the market plugin's
+`cloudflare.py worker`):
 
-| Setting                | Value                                              |
-| ---------------------- | -------------------------------------------------- |
-| Build command          | `npm run build`                                    |
-| Build output directory | `dist`                                             |
-| Environment variable   | `NODE_VERSION=22` (and later `PUBLIC_FORM_ACTION`) |
-| Production branch      | `main`                                             |
+| Setting           | Value                                                           |
+| ----------------- | --------------------------------------------------------------- |
+| Build command     | `npm run build`                                                 |
+| Deploy command    | `npx wrangler deploy` (assets = `dist`)                         |
+| Build variables   | `NODE_VERSION=22` (and later `PUBLIC_FORM_ACTION`)              |
+| Production branch | `main`                                                          |
+| Addresses         | ivansapronov.com + www (custom domains); no workers.dev address |
 
 `netlify.toml` and `vercel.json` are kept untouched in case another host is ever needed.
 
 ### Security headers
 
-`public/_headers` (Cloudflare Pages) sets, for every path:
+`public/_headers` (Cloudflare Workers static assets) sets, for every path:
 
 - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
   `X-Frame-Options: DENY`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`

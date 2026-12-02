@@ -1,0 +1,17 @@
+// Cloudflare Workers, static assets only: the built site in dist/ is served as it is, with no Worker script.
+// Workers Builds runs `npm run build` → `npx wrangler deploy` on every push to main. The site lives on
+// ivansapronov.com only: no workers.dev address (it replaces the old pages.dev → domain redirect).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sapronovview",
+  "compatibility_date": "2026-11-02",
+  "assets": {
+    "directory": "./dist",
+    // pages are built as /projects.html (build.format "file", trailingSlash "never"): /projects/ → /projects
+    "html_handling": "drop-trailing-slash",
+    // dist/404.html for any address without a page, with a real 404 status
+    "not_found_handling": "404-page",
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+}

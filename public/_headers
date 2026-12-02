@@ -1,4 +1,4 @@
-# Cloudflare Pages headers (https://developers.cloudflare.com/pages/configuration/headers/)
+# Cloudflare Workers static-asset headers (https://developers.cloudflare.com/workers/static-assets/headers/)
 # scripts/serve-dist.mjs applies this file too, so the Playwright suite runs under it.
 /*
   X-Content-Type-Options: nosniff
